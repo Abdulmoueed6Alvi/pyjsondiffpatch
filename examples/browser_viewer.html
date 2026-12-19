@@ -1,0 +1,21 @@
+<!doctype html>
+<!--
+  Show a delta made in Python with jsondiffpatch's HTML formatter in the browser.
+  In Python:  json.dump(diff(left, right), open("delta.json", "w")) and json.dump(left, open("left.json", "w"))
+  Then serve this folder (python -m http.server) and open browser_viewer.html.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Delta viewer</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsondiffpatch@0.7.7/lib/formatters/styles/html.css">
+</head>
+<body>
+  <div id="visual"></div>
+  <script type="module">
+    import * as htmlFormatter from 'https://cdn.jsdelivr.net/npm/jsondiffpatch@0.7.7/lib/formatters/html.js/+esm'
+    const [delta, left] = await Promise.all([fetch('delta.json'), fetch('left.json')].map(async (r) => (await r).json()))
+    document.getElementById('visual').innerHTML = htmlFormatter.format(delta, left)
+  </script>
+</body>
+</html>
